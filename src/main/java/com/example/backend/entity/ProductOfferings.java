@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.persistence.*;
 
 import com.example.backend.common.StatusEnum;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
@@ -46,5 +47,6 @@ public class ProductOfferings implements Serializable {
     //    private ProductDetail productDetail;
 
     @OneToMany(mappedBy = "productOfferings")
+    @JsonIgnore
     private List<ProductOfferingDetail> productOfferingDetails;
 }
