@@ -35,8 +35,9 @@ public class ProductOfferingsController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<ProductOfferings>> getAll() {
-        List<ProductOfferings> productOfferings = productOfferingsService.getAll();
+    public ResponseEntity<List<ProductOfferings>> getAll(
+            @RequestParam(name = "page") Integer page, @RequestParam(name = "size") Integer size) {
+        List<ProductOfferings> productOfferings = productOfferingsService.getAll(page, size);
         return ResponseEntity.ok(productOfferings);
     }
 

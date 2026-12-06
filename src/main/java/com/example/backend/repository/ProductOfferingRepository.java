@@ -24,4 +24,13 @@ public interface ProductOfferingRepository extends JpaRepository<ProductOffering
 						)
 			""")
     List<ProductOfferings> findByDetailId(@Param("id") Long id);
+
+    @Query("""
+		SELECT po
+		FROM ProductOfferings  po
+		ORDER BY po.id
+		LIMIT :size
+		OFFSET :offset
+""")
+    List<ProductOfferings> getAllByPage(Integer size, Integer offset);
 }

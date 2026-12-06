@@ -8,7 +8,7 @@ import com.example.backend.entity.ProductOfferings;
 public interface ProductOfferingsService {
     ProductOfferings getById(Long id);
 
-    List<ProductOfferings> getAll();
+    List<ProductOfferings> getAll(Integer page, Integer size);
 
     ProductOfferings findByName(String name);
 

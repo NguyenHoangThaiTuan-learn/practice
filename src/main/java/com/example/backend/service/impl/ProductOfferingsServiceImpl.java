@@ -10,6 +10,9 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.example.backend.common.StatusEnum;
@@ -37,8 +40,11 @@ public class ProductOfferingsServiceImpl implements ProductOfferingsService {
     }
 
     @Override
-    public List<ProductOfferings> getAll() {
-        return productOfferingRepo.findAll();
+    public List<ProductOfferings> getAll(Integer page, Integer size) {
+        //        Integer offset = size * (page -1);
+        Pageable pageable = PageRequest.of(page - 1, size);
+        Page<ProductOfferings> pageResponse = productOfferingRepo.findAll(pageable);
+        return pageResponse.getContent();
     }
 
     @Override
