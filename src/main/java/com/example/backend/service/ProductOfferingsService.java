@@ -3,12 +3,14 @@ package com.example.backend.service;
 import java.util.List;
 
 import com.example.backend.dto.request.ProductOfferingCreateRequest;
+import com.example.backend.dto.request.ProductOfferingFilter;
+import com.example.backend.dto.response.ProductOfferingResponse;
 import com.example.backend.entity.ProductOfferings;
 
 public interface ProductOfferingsService {
-    ProductOfferings getById(Long id);
+    ProductOfferingResponse getById(Long id);
 
-    List<ProductOfferings> getAll(Integer page, Integer size);
+    List<ProductOfferingResponse> getAll(Integer page, Integer size);
 
     ProductOfferings findByName(String name);
 
@@ -18,5 +20,5 @@ public interface ProductOfferingsService {
 
     ProductOfferings update(Long id, ProductOfferings productOfferings);
 
-    List<ProductOfferings> filter(String name, Long minPrice, Long maxPrice, String color, String status);
+    List<ProductOfferings> filter(ProductOfferingFilter filter);
 }

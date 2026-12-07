@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.example.backend.dto.request.ProductOfferingCreateRequest;
+import com.example.backend.dto.request.ProductOfferingFilter;
+import com.example.backend.dto.response.ProductOfferingResponse;
 import com.example.backend.entity.ProductOfferings;
 import com.example.backend.service.ProductOfferingsService;
 
@@ -19,26 +21,19 @@ public class ProductOfferingsController {
     private final ProductOfferingsService productOfferingsService;
 
     @GetMapping("/filter")
-    public ResponseEntity<List<ProductOfferings>> filter(
-            @RequestParam(name = "name", required = false) String name,
-            @RequestParam(name = "minPrice", required = false) Long minPrice,
-            @RequestParam(name = "maxPrice", required = false) Long maxPrice,
-            @RequestParam(name = "color", required = false) String color,
-            @RequestParam(name = "status", required = false) String status) {
-        return ResponseEntity.ok(productOfferingsService.filter(name, minPrice, maxPrice, color, status));
+    public ResponseEntity<List<ProductOfferings>> filter(ProductOfferingFilter filter) {
+        return ResponseEntity.ok(productOfferingsService.filter(filter));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductOfferings> getById(@PathVariable("id") Long id) {
-        ProductOfferings productOfferings = productOfferingsService.getById(id);
-        return ResponseEntity.ok(productOfferings);
+    public ResponseEntity<ProductOfferingResponse> getById(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(productOfferingsService.getById(id));
     }
 
     @GetMapping()
-    public ResponseEntity<List<ProductOfferings>> getAll(
+    public ResponseEntity<List<ProductOfferingResponse>> getAll(
             @RequestParam(name = "page") Integer page, @RequestParam(name = "size") Integer size) {
-        List<ProductOfferings> productOfferings = productOfferingsService.getAll(page, size);
-        return ResponseEntity.ok(productOfferings);
+        return ResponseEntity.ok(productOfferingsService.getAll(page, size));
     }
 
     @GetMapping("/name")

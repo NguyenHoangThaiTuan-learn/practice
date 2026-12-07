@@ -4,12 +4,14 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.example.backend.entity.ProductOfferings;
 
-public interface ProductOfferingRepository extends JpaRepository<ProductOfferings, Long> {
+public interface ProductOfferingRepository
+        extends JpaRepository<ProductOfferings, Long>, JpaSpecificationExecutor<ProductOfferings> {
     Optional<ProductOfferings> findByName(String name);
 
     Optional<ProductOfferings> findByNameAndColor(String name, String color);
