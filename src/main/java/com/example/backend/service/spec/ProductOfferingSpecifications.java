@@ -33,7 +33,7 @@ public class ProductOfferingSpecifications {
                 if (price == null) {
                     return criteriaBuilder.conjunction();
                 }
-                return criteriaBuilder.lessThanOrEqualTo(root.get("name"), price);
+                return criteriaBuilder.lessThanOrEqualTo(root.get("price"), price);
             }
         };
     }
