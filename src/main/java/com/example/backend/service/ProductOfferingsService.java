@@ -18,7 +18,7 @@ public interface ProductOfferingsService {
 
     ProductOfferings create(ProductOfferingCreateRequest request);
 
-    ProductOfferings update(Long id, ProductOfferings productOfferings);
+    ProductOfferings update(Long id, ProductOfferings productOfferings) throws Exception;
 
     List<ProductOfferings> filter(ProductOfferingFilter filter);
 }

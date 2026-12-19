@@ -80,10 +80,9 @@ public class ProductOfferingsServiceImpl implements ProductOfferingsService {
     }
 
     @Override
-    public ProductOfferings update(Long id, ProductOfferings request) {
-        ProductOfferings entity = productOfferingRepo
-                .findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("not found product with id " + id));
+    public ProductOfferings update(Long id, ProductOfferings request) throws Exception {
+        ProductOfferings entity =
+                productOfferingRepo.findById(id).orElseThrow(() -> new Exception("not found product with id " + id));
 
         entity.setColor(request.getColor());
         entity.setName(request.getName());
