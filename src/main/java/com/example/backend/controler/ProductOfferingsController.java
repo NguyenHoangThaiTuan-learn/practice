@@ -55,7 +55,8 @@ public class ProductOfferingsController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductOfferings> update(@PathVariable("id") Long id, @RequestBody ProductOfferings request) {
+    public ResponseEntity<ProductOfferings> update(@PathVariable("id") Long id, @RequestBody ProductOfferings request)
+            throws Exception {
         return ResponseEntity.ok(productOfferingsService.update(id, request));
     }
 }
